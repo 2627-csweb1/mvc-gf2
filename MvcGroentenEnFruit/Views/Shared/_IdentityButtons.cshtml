@@ -1,0 +1,22 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+
+@{
+    var userIsAuthenticated = SignInManager.IsSignedIn(User);
+}
+
+@if (!userIsAuthenticated)
+{
+    <li class="nav-item">
+        <a class="btn btn-danger m-1" asp-controller="Account" asp-action="Login">Login</a>
+    </li>
+    <li class="nav-item">
+        <a class="btn btn-danger m-1" asp-controller="Account" asp-action="Register">Register</a>
+    </li>
+}
+else
+{
+    <li class="nav-item">
+        <a class="btn btn-danger m-1" asp-controller="Account" asp-action="Register">Logout</a>
+    </li>
+}

@@ -1,0 +1,17 @@
+﻿@model IEnumerable<IdentityRole>
+<h4>Roles</h4>
+<hr />
+<a asp-action="Create">Create new role</a>
+<br />
+@if (Model != null && Model.Count() > 0)
+{
+    <p>Roles</p>
+    @foreach(var item in Model)
+    {
+        <p>@item.Id - @item.Name</p>
+    }
+}
+else
+{
+    <p>No Roles found!</p>
+}

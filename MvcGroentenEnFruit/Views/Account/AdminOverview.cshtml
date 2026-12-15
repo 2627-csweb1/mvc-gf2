@@ -1,0 +1,33 @@
+﻿@model AdminViewModel
+<br />
+<h4>Admin overview</h4>
+<hr />
+<a class="btn btn-success border-white" asp-controller="Roles" asp-action="Index">Roles</a>
+<br />
+<a class="btn btn-success border-white" asp-controller="Roles" asp-action="MapUserWithRole">Map user with role</a>
+<hr />
+<h3>Users</h3>
+@if (Model != null && Model.Users != null)
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Users)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.UserName</td>
+                    <td>@item.Email</td>
+                    <td></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
